@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogHub - Share Your Stories</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Auth Section (Login/Signup) -->
+    <section id="auth-section" class="auth-container">
+        <div class="auth-card card">
+            <div class="card__body">
+                <h1 class="auth-title">BlogHub</h1>
+                <p class="auth-subtitle">Share your stories with the world</p>
+                
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form">
+                    <h2>Welcome Back</h2>
+                    <form id="login-form-element">
+                        <div class="form-group">
+                            <label class="form-label" for="login-username">Username</label>
+                            <input type="text" id="login-username" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="login-password">Password</label>
+                            <input type="password" id="login-password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                        <div id="login-error" class="error-message hidden"></div>
+                    </form>
+                    <p class="auth-switch">
+                        Don't have an account? 
+                        <a href="#" id="show-signup">Sign up here</a>
+                    </p>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-form" class="auth-form hidden">
+                    <h2>Join BlogHub</h2>
+                    <form id="signup-form-element">
+                        <div class="form-group">
+                            <label class="form-label" for="signup-username">Username</label>
+                            <input type="text" id="signup-username" class="form-control" required>
+                            <small class="form-text">Choose a unique username (3-20 characters)</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="signup-password">Password</label>
+                            <input type="password" id="signup-password" class="form-control" required>
+                            <small class="form-text">Minimum 6 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="signup-confirm">Confirm Password</label>
+                            <input type="password" id="signup-confirm" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Create Account</button>
+                        <div id="signup-error" class="error-message hidden"></div>
+                    </form>
+                    <p class="auth-switch">
+                        Already have an account? 
+                        <a href="#" id="show-login">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Application -->
+    <main id="main-app" class="hidden">
+        <!-- Header Navigation -->
+        <header class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 class="logo">BlogHub</h1>
+                    <nav class="nav-menu">
+                        <span class="user-welcome">Welcome, <span id="current-user"></span></span>
+                        <button class="btn btn--primary" id="new-post-btn">New Post</button>
+                        <button class="btn btn--outline" id="logout-btn">Logout</button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="main-content">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Latest Blog Posts</h2>
+                    <div class="blog-stats">
+                        <span id="total-posts">0 posts</span>
+                    </div>
+                </div>
+                <div id="blog-feed" class="blog-feed">
+                    <!-- Blog posts will be dynamically inserted here -->
+                </div>
+                <div id="no-posts" class="no-posts hidden">
+                    <h3>No blog posts yet</h3>
+                    <p>Be the first to share your story!</p>
+                    <button class="btn btn--primary" onclick="showNewPostForm()">Write Your First Post</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Post Section -->
+        <section id="new-post-section" class="main-content hidden">
+            <div class="container">
+                <div class="post-form-header">
+                    <h2>Write a New Post</h2>
+                    <button class="btn btn--outline" id="cancel-post">Cancel</button>
+                </div>
+                <div class="post-form-container">
+                    <form id="new-post-form">
+                        <div class="form-group">
+                            <label class="form-label" for="post-title">Title</label>
+                            <input type="text" id="post-title" class="form-control" placeholder="Enter your blog title..." required>
+                            <div class="char-counter">
+                                <span id="title-counter">0/100</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="post-content">Content</label>
+                            <textarea id="post-content" class="form-control" rows="12" placeholder="Share your story..." required></textarea>
+                            <div class="char-counter">
+                                <span id="content-counter">0/5000</span>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn--secondary" id="preview-post">Preview</button>
+                            <button type="submit" class="btn btn--primary">Publish Post</button>
+                        </div>
+                        <div id="post-error" class="error-message hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Individual Post View -->
+        <section id="post-view-section" class="main-content hidden">
+            <div class="container">
+                <div class="post-view-header">
+                    <button class="btn btn--outline" id="back-to-dashboard">← Back to Dashboard</button>
+                </div>
+                <article id="post-content-view" class="post-article">
+                    <!-- Individual post content will be displayed here -->
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Preview Post</h3>
+                <button class="btn btn--outline btn--sm" id="close-preview">Close</button>
+            </div>
+            <article id="preview-content" class="post-article">
+                <!-- Preview content will be displayed here -->
+            </article>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
